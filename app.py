@@ -22,111 +22,121 @@ st.set_page_config(page_title="NyayVani · न्यायवाणी", page_ic
                    initial_sidebar_state="collapsed")
 
 # ------------------------------------------------------------------ design system
-# Indigo "stamp ink" on cool official paper. Noto Sans/Serif + Devanagari so Hindi,
-# Marathi and English share one typographic voice.
+# "Courtroom night": deep navy bench, brass-gold accents, and answers printed on a
+# paper card. Tiro Devanagari Hindi (serif) + Inter / Noto Sans Devanagari (sans).
 st.html("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Serif:wght@500;600&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap');
 :root{
-  --paper:#F6F7F9; --surface:#FFFFFF; --ink:#1D2133; --ink2:#4A5068; --ink3:#767C90;
-  --rule:#E1E4EB; --indigo:#33358C; --indigo-tint:#EDEDF7;
-  --ok:#2E6B4E; --ok-tint:#E8F2EC; --warn:#8F560C; --warn-tint:#FBF1E3; --risk:#9E2F2A; --risk-tint:#F9E9E8;
-  --sans:'Noto Sans','Noto Sans Devanagari',system-ui,sans-serif;
-  --serif:'Noto Serif','Noto Serif Devanagari',Georgia,serif;
+  --night:#0E1424; --bench:#151D33; --rule:#26304A; --rule2:#33405F;
+  --text:#E8EAF0; --text2:#C4CAD8; --muted:#9BA3B8;
+  --gold:#C9A45C; --gold-hi:#E2C27F;
+  --paper:#F5F1E8; --paper-ink:#1B1F2B; --paper-ink2:#5A5F6E; --paper-muted:#6B6455; --paper-rule:#DDD5C4;
+  --ok:#2E6B4E; --warn:#8F560C; --risk:#9E2F2A;
+  --ok-d:#6FCF97; --warn-d:#E3B061; --risk-d:#F08A82;
+  --sans:'Inter','Noto Sans Devanagari',system-ui,sans-serif;
+  --serif:'Tiro Devanagari Hindi',Georgia,serif;
 }
 html, body, .stApp, [data-testid="stAppViewContainer"], button, input, textarea, select,
-.stMarkdown, .stMarkdown p, label, [data-testid="stWidgetLabel"] p { font-family: var(--sans) !important; color: var(--ink); }
-.stApp, [data-testid="stAppViewContainer"] { background: var(--paper); }
+.stMarkdown, .stMarkdown p, label, [data-testid="stWidgetLabel"] p { font-family: var(--sans) !important; }
+.stApp, [data-testid="stAppViewContainer"] { background: var(--night); color: var(--text); }
 [data-testid="stHeader"] { background: transparent; }
 #MainMenu, footer, [data-testid="stDecoration"] { display: none !important; }
 .block-container { padding-top: 2.2rem; padding-bottom: 4rem; max-width: 1180px; }
 p, li { line-height: 1.6; }
-a { color: var(--indigo); }
+a { color: var(--gold-hi); }
 
 /* masthead */
-.nv-mast { display:flex; align-items:flex-end; gap:1.1rem; padding-bottom:.2rem; }
-.nv-word { font-family:'Noto Serif Devanagari',var(--serif); font-weight:700; font-size:3rem; line-height:1; color:var(--indigo); letter-spacing:-.01em; }
-.nv-latin { font-family:var(--serif); font-weight:500; font-size:1.25rem; color:var(--ink); padding-bottom:.35rem; }
-.nv-lede { color:var(--ink2); font-size:1.02rem; max-width:44rem; margin:.7rem 0 0 0; }
-.nv-status { font-size:.85rem; color:var(--ink3); text-align:right; margin-bottom:.35rem; }
+.nv-mast { display:flex; align-items:center; gap:1rem; }
+.nv-word { font-family:var(--serif); font-size:2.6rem; line-height:1; color:var(--gold-hi); }
+.nv-latin { font-size:.8rem; letter-spacing:.18em; color:var(--muted); margin-top:.45rem; }
+.nv-lede { color:var(--text2); font-size:1rem; max-width:44rem; margin:1rem 0 0 0; }
+.nv-status { font-size:.85rem; color:var(--muted); text-align:right; margin-bottom:.35rem; }
 .nv-dot { display:inline-block; width:.5rem; height:.5rem; border-radius:50%; margin-right:.4rem; vertical-align:.05rem; }
+.nv-rule { border:0; border-top:1px solid var(--rule); margin:1.2rem 0 .4rem; }
 
 /* tabs */
-[data-testid="stTabs"] [data-baseweb="tab-list"] { gap:1.8rem; border-bottom:1px solid var(--rule); }
-[data-testid="stTabs"] [data-baseweb="tab"] { padding:.7rem 0; background:transparent; }
-[data-testid="stTabs"] [data-baseweb="tab"] p { font-size:.98rem; font-weight:500; color:var(--ink3); }
-[data-testid="stTabs"] [aria-selected="true"] p { color:var(--ink); }
-[data-testid="stTabs"] [data-baseweb="tab-highlight"] { background:var(--indigo); height:2px; }
+[data-testid="stTabs"] [data-baseweb="tab-list"] { gap:1.8rem; border-bottom:none; background:transparent; }
+[data-testid="stTabs"] [data-baseweb="tab"] { padding:.6rem 0; background:transparent; }
+[data-testid="stTabs"] [data-baseweb="tab"] p { font-size:.95rem; font-weight:500; color:var(--muted); }
+[data-testid="stTabs"] [aria-selected="true"] p { color:var(--gold-hi); }
+[data-testid="stTabs"] [data-baseweb="tab-highlight"] { background:var(--gold); height:2px; }
 [data-testid="stTabs"] [data-baseweb="tab-border"] { display:none; }
 
-/* panels */
-[class*="st-key-panel-"] { background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:1.3rem 1.4rem 1.1rem; }
-.stMarkdown p.nv-h, p.nv-h { font-family:var(--serif); font-weight:600; font-size:1.2rem; color:var(--ink); margin:0 0 .2rem 0; }
-.stMarkdown p.nv-sub, p.nv-sub { color:var(--ink3); font-size:.9rem; line-height:1.5; margin:0 0 .9rem 0; }
-.nv-doc { border:1px solid var(--rule); border-left:3px solid var(--indigo); border-radius:6px; padding:.65rem .9rem;
-          background:var(--paper); margin:.2rem 0 .6rem; }
-.nv-doc b { font-weight:600; display:block; overflow-wrap:anywhere; font-size:.93rem; }
-.nv-doc span { color:var(--ink3); font-size:.82rem; }
+/* panels (dark bench cards) */
+[class*="st-key-panel-"] { background:var(--bench); border:1px solid var(--rule); border-radius:14px; padding:1.3rem 1.4rem 1.1rem; }
+.stMarkdown p.nv-h, p.nv-h { font-weight:600; font-size:1.08rem; color:var(--text); margin:0 0 .2rem 0; }
+.stMarkdown p.nv-sub, p.nv-sub { color:var(--muted); font-size:.88rem; line-height:1.5; margin:0 0 .9rem 0; }
+.nv-doc { border:1px dashed var(--rule2); border-radius:10px; padding:.7rem .95rem; background:transparent; margin:.2rem 0 .6rem; }
+.nv-doc b { font-weight:500; display:block; overflow-wrap:anywhere; font-size:.93rem; color:var(--text); }
+.nv-doc span { color:var(--muted); font-size:.82rem; }
 
 /* buttons & inputs */
-.stButton button, .stFormSubmitButton button, .stDownloadButton button { border-radius:6px; font-weight:500; border:1px solid var(--rule); }
-.stButton button[kind="primary"], .stFormSubmitButton button[kind="primaryFormSubmit"], .stFormSubmitButton button {
-  background:var(--indigo); border-color:var(--indigo); color:#fff; }
-.stButton button[kind="primary"]:hover, .stFormSubmitButton button:hover { background:#26286E; border-color:#26286E; color:#fff; }
-.stButton button[kind="tertiary"] { border:none !important; background:transparent; color:var(--indigo); padding:.1rem 0; min-height:0; text-align:left; justify-content:flex-start; }
-.stButton button[kind="tertiary"]:hover { text-decoration:underline; color:var(--indigo); }
-.stButton button:focus-visible, .stFormSubmitButton button:focus-visible { outline:2px solid var(--indigo); outline-offset:2px; }
-[data-testid="stTextInputRootElement"], [data-baseweb="input"] { border-radius:6px; }
-[data-testid="stFileUploaderDropzone"] { background:var(--paper); border:1px dashed #C9CDD8; border-radius:8px; }
+.stButton button, .stFormSubmitButton button, .stDownloadButton button { border-radius:10px; font-weight:500; border:1px solid var(--rule2); background:transparent; color:var(--text2); }
+.stButton button:hover, .stDownloadButton button:hover { border-color:var(--gold); color:var(--gold-hi); }
+.stButton button[kind="primary"], .stFormSubmitButton button {
+  background:var(--gold) !important; border-color:var(--gold) !important; color:var(--night) !important; font-weight:600; min-height:2.8rem; }
+.stButton button[kind="primary"] p, .stFormSubmitButton button p { color:var(--night) !important; font-weight:600; }
+.stButton button[kind="primary"]:hover, .stFormSubmitButton button:hover { background:var(--gold-hi) !important; border-color:var(--gold-hi) !important; }
+[class*="st-key-examples"] .stButton button { border:1px solid var(--rule2); border-radius:8px; padding:.3rem .7rem; min-height:0; text-align:left; }
+[class*="st-key-examples"] .stButton button p { font-size:.85rem; color:var(--text2); }
+[class*="st-key-examples"] [data-testid="stVerticalBlock"] { gap:.45rem; }
+.stButton button:focus-visible, .stFormSubmitButton button:focus-visible { outline:2px solid var(--gold-hi); outline-offset:2px; }
+[data-testid="stTextInputRootElement"], [data-baseweb="input"] { border-radius:10px; background:var(--night) !important; border-color:var(--rule2) !important; }
+[data-baseweb="input"] input { color:var(--text) !important; }
+[data-testid="stFileUploaderDropzone"] { background:var(--night); border:1px dashed var(--rule2); border-radius:10px; }
+[data-testid="stAudioInput"] > div { background:var(--night); border:1px solid var(--gold); border-radius:10px; }
 [data-testid="stForm"] { border:none; padding:0; }
 [data-baseweb="button-group"] button[aria-checked="true"], [data-testid="stBaseButton-segmented_controlActive"],
-[data-testid="stBaseButton-pillsActive"] { background:var(--indigo-tint) !important; color:var(--indigo) !important; border-color:var(--indigo) !important; }
+[data-testid="stBaseButton-pillsActive"] { background:rgba(201,164,92,.16) !important; color:var(--gold-hi) !important; border-color:var(--gold) !important; }
 
-/* answer */
-[class*="st-key-answer-"] { background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:1.4rem 1.6rem 1rem; margin-bottom:1rem; }
-.nv-q { color:var(--ink2); font-size:.95rem; margin:0 0 .9rem 0; padding-left:.8rem; border-left:2px solid var(--rule); }
-.nv-verdict { display:inline-block; font-size:.82rem; font-weight:600; padding:.18rem .6rem; border-radius:4px; border:1.5px solid; margin-bottom:.8rem; }
-.v-ok { color:var(--ok); border-color:var(--ok); background:var(--ok-tint); }
-.v-attn { color:var(--warn); border-color:var(--warn); background:var(--warn-tint); }
-.v-risky { color:var(--risk); border-color:var(--risk); background:var(--risk-tint); }
-.v-info { color:var(--indigo); border-color:var(--indigo); background:var(--indigo-tint); }
-.nv-body { font-family:var(--serif); font-size:1.14rem; line-height:1.75; color:var(--ink); margin-bottom:.6rem; }
-.nv-label { font-size:.82rem; font-weight:600; color:var(--ink3); margin:1rem 0 .35rem 0; }
-.nv-clause { font-family:var(--serif); font-style:italic; color:var(--ink2); background:var(--paper); border-left:3px solid var(--warn);
-             padding:.6rem .9rem; border-radius:0 6px 6px 0; margin:.2rem 0 .4rem; }
-.nv-law { display:flex; justify-content:space-between; gap:1rem; padding:.45rem 0; border-top:1px solid var(--rule); font-size:.93rem; }
-.nv-law:last-of-type { border-bottom:1px solid var(--rule); }
-.nv-law .why { color:var(--ink3); }
-.nv-tick { color:var(--ok); font-size:.82rem; white-space:nowrap; } .nv-unver { color:var(--warn); font-size:.82rem; white-space:nowrap; }
-.nv-note { background:var(--warn-tint); color:var(--warn); border-radius:6px; padding:.55rem .8rem; font-size:.86rem; margin:.6rem 0; }
-.stMarkdown p.nv-foot, p.nv-foot { color:var(--ink3); font-size:.8rem; line-height:1.5; margin-top:.9rem; }
-.stMarkdown p.nv-label, p.nv-label { font-size:.82rem; font-weight:600; color:var(--ink3); margin:1rem 0 .35rem 0; }
-.stMarkdown p.nv-q, p.nv-q { color:var(--ink2); font-size:.95rem; }
-[class*="st-key-examples"] [data-testid="stVerticalBlock"] { gap:.15rem; }
-.nv-empty { color:var(--ink2); }
-.nv-empty li { margin:.35rem 0; }
+/* answer: printed on paper */
+[class*="st-key-answer-"] { background:var(--paper); color:var(--paper-ink); border-radius:14px; padding:1.7rem 1.9rem 1.2rem; margin-bottom:1rem; }
+[class*="st-key-answer-"] p.nv-h { font-family:var(--serif); font-size:1.3rem; font-weight:400; color:var(--paper-ink); }
+.nv-empty { color:var(--paper-ink2); } .nv-empty li { margin:.35rem 0; }
+.stMarkdown p.nv-q, p.nv-q { color:var(--paper-ink2); font-size:.95rem; margin:0 0 .8rem 0; }
+.nv-verdict { display:inline-block; font-size:.8rem; font-weight:600; letter-spacing:.04em; padding:.18rem .65rem; border-radius:4px; border:1.5px solid; margin-bottom:.9rem; background:transparent; }
+.v-ok { color:var(--ok); border-color:var(--ok); }
+.v-attn { color:var(--warn); border-color:var(--warn); }
+.v-risky { color:var(--risk); border-color:var(--risk); }
+.v-info { color:#33358C; border-color:#33358C; }
+.nv-body { font-family:var(--serif); font-size:1.4rem; line-height:1.65; color:var(--text); margin-bottom:.7rem; }
+[class*="st-key-answer-"] .nv-body { color:var(--paper-ink); }
+.stMarkdown p.nv-label, p.nv-label { font-size:.75rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:1rem 0 .4rem 0; }
+[class*="st-key-answer-"] p.nv-label { color:var(--paper-muted); border-top:1px solid var(--paper-rule); padding-top:.9rem; }
+.nv-clause { font-family:var(--serif); font-style:italic; color:var(--text2); background:var(--night); border-left:3px solid var(--warn-d);
+             padding:.6rem .9rem; border-radius:0 8px 8px 0; margin:.2rem 0 .4rem; }
+[class*="st-key-answer-"] .nv-clause { color:#3D3A33; background:transparent; border-left:3px solid var(--gold); font-size:1.05rem; }
+.nv-law { display:flex; justify-content:space-between; gap:1rem; padding:.45rem 0; font-size:.95rem; color:var(--paper-ink); }
+.nv-law .why { color:var(--paper-muted); }
+.nv-tick { color:var(--ok); font-weight:600; font-size:.85rem; white-space:nowrap; } .nv-unver { color:var(--warn); font-size:.85rem; white-space:nowrap; }
+.nv-note { background:rgba(227,176,97,.14); color:var(--warn-d); border-radius:8px; padding:.55rem .8rem; font-size:.86rem; margin:.6rem 0; }
+[class*="st-key-answer-"] .nv-note { background:#F3E3C8; color:var(--warn); }
+.stMarkdown p.nv-foot, p.nv-foot { color:var(--paper-muted); font-size:.78rem; line-height:1.5; margin-top:.9rem; }
+[class*="st-key-answer-"] [data-testid="stExpander"] { background:var(--bench); }
+[class*="st-key-answer-"] audio { width:100%; }
 
 /* document check */
 .nv-counts { display:flex; gap:2.4rem; margin:.6rem 0 1.2rem; }
-.nv-count b { font-family:var(--serif); font-size:2rem; font-weight:600; display:block; line-height:1.1; }
-.nv-count span { color:var(--ink3); font-size:.88rem; }
-details.nv-f { background:var(--surface); border:1px solid var(--rule); border-left:3px solid var(--rule); border-radius:6px; margin:.45rem 0; padding:.65rem .95rem; }
+.nv-count b { font-family:var(--serif); font-size:2.2rem; font-weight:400; display:block; line-height:1.1; }
+.nv-count span { color:var(--muted); font-size:.88rem; }
+details.nv-f { background:var(--bench); border:1px solid var(--rule); border-left:3px solid var(--rule2); border-radius:8px; margin:.45rem 0; padding:.7rem 1rem; color:var(--text); }
 details.nv-f[open] { padding-bottom:.9rem; }
 details.nv-f summary { cursor:pointer; list-style:none; display:flex; gap:.9rem; align-items:baseline; }
 details.nv-f summary::-webkit-details-marker { display:none; }
 details.nv-f .st { font-size:.8rem; font-weight:600; min-width:5.2rem; }
-details.nv-f .t { font-weight:500; flex:1; } details.nv-f .l { color:var(--ink3); font-size:.85rem; white-space:nowrap; }
-details.nv-f p { margin:.6rem 0 0 0; font-size:.95rem; } details.nv-f .rule { color:var(--ink3); font-size:.86rem; }
-.f-violation { border-left-color:var(--risk) !important; } .f-violation .st { color:var(--risk); }
-.f-missing { border-left-color:var(--warn) !important; } .f-missing .st { color:var(--warn); }
-.f-compliant { border-left-color:var(--ok) !important; } .f-compliant .st { color:var(--ok); }
-.f-not_applicable .st { color:var(--ink3); }
+details.nv-f .t { font-weight:500; flex:1; } details.nv-f .l { color:var(--muted); font-size:.85rem; white-space:nowrap; }
+details.nv-f p { margin:.6rem 0 0 0; font-size:.95rem; color:var(--text2); } details.nv-f .rule { color:var(--muted); font-size:.86rem; }
+.f-violation { border-left-color:var(--risk-d) !important; } .f-violation .st { color:var(--risk-d); }
+.f-missing { border-left-color:var(--warn-d) !important; } .f-missing .st { color:var(--warn-d); }
+.f-compliant { border-left-color:var(--ok-d) !important; } .f-compliant .st { color:var(--ok-d); }
+.f-not_applicable .st { color:var(--muted); }
 
-[data-testid="stMetricValue"] { font-family:var(--serif); }
-[data-testid="stExpander"] { border:1px solid var(--rule); border-radius:8px; background:var(--surface); }
-[data-testid="stExpander"] summary p { font-size:.9rem; color:var(--ink2); }
-[data-testid="stSidebar"] { background:var(--surface); border-right:1px solid var(--rule); }
-@media (max-width: 760px){ .nv-word{font-size:2.3rem;} .nv-counts{gap:1.4rem;} }
+[data-testid="stMetricValue"] { font-family:var(--serif); color:var(--gold-hi); }
+[data-testid="stExpander"] { border:1px solid var(--rule); border-radius:10px; background:var(--bench); }
+[data-testid="stExpander"] summary p { font-size:.9rem; color:var(--text2); }
+[data-testid="stSidebar"] { background:var(--bench); border-right:1px solid var(--rule); }
+@media (max-width: 760px){ .nv-word{font-size:2rem;} .nv-counts{gap:1.4rem;} [class*="st-key-answer-"]{padding:1.2rem 1.1rem;} }
 @media (prefers-reduced-motion: reduce){ *{transition:none !important; animation:none !important;} }
 </style>""")
 
@@ -189,7 +199,11 @@ ok, conn_msg = (False, "No API key") if llm.is_mock() else connection_check(key_
 top_l, top_r = st.columns([0.62, 0.38], vertical_alignment="bottom")
 with top_l:
     st.markdown(
-        '<div class="nv-mast"><div class="nv-word">न्यायवाणी</div><div class="nv-latin">NyayVani</div></div>'
+        '<div class="nv-mast">'
+        '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#C9A45C" stroke-width="1.5" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 21h14"/>'
+        '<path d="M4 7h16"/><path d="m4 7-3 7a4 4 0 0 0 6 0z"/><path d="m20 7-3 7a4 4 0 0 0 6 0z"/></svg>'
+        '<div><div class="nv-word">न्यायवाणी</div><div class="nv-latin">NYAYVANI · LEGAL HELP IN YOUR LANGUAGE</div></div></div>'
         '<p class="nv-lede">Ask about your rights at work, or about a document you have been asked to sign. '
         'Speak or type in Hindi, Marathi or English. Every answer names the Indian law it comes from.</p>',
         unsafe_allow_html=True)
@@ -202,7 +216,7 @@ with top_r:
                                 format_func=lambda k: {"auto": "Same as question", "hi": "हिन्दी", "mr": "मराठी",
                                                        "en": "English"}[k],
                                 label_visibility="collapsed") or "auto"
-st.write("")
+st.markdown('<hr class="nv-rule">', unsafe_allow_html=True)
 
 # ------------------------------------------------------------------ sidebar: system status
 
@@ -348,7 +362,7 @@ with tab_ask:
             st.markdown('<p class="nv-label">Try asking</p>', unsafe_allow_html=True)
             with st.container(key="examples"):
                 for i, ex in enumerate(EXAMPLES):
-                    if st.button(ex, key=f"ex{i}", type="tertiary"):
+                    if st.button(ex, key=f"ex{i}"):
                         ask(text=ex)
 
     with right:
@@ -398,9 +412,9 @@ with tab_check:
             n = {k: sum(f["status"] == k for f in fnd) for k in ("violation", "missing", "compliant")}
             st.markdown(
                 '<div class="nv-counts">'
-                f'<div class="nv-count"><b style="color:var(--risk)">{n["violation"]}</b><span>problems</span></div>'
-                f'<div class="nv-count"><b style="color:var(--warn)">{n["missing"]}</b><span>rights not mentioned</span></div>'
-                f'<div class="nv-count"><b style="color:var(--ok)">{n["compliant"]}</b><span>follow the law</span></div>'
+                f'<div class="nv-count"><b style="color:var(--risk-d)">{n["violation"]}</b><span>problems</span></div>'
+                f'<div class="nv-count"><b style="color:var(--warn-d)">{n["missing"]}</b><span>rights not mentioned</span></div>'
+                f'<div class="nv-count"><b style="color:var(--ok-d)">{n["compliant"]}</b><span>follow the law</span></div>'
                 '</div>', unsafe_allow_html=True)
             st.markdown(f'<div class="nv-body" style="font-size:1.05rem">{esc(chk.get("summary_tr") or chk.get("summary", ""))}</div>',
                         unsafe_allow_html=True)
@@ -442,21 +456,21 @@ with tab_how:
                 unsafe_allow_html=True)
     st.graphviz_chart("""
     digraph G { rankdir=LR; bgcolor="transparent"; nodesep=0.35; ranksep=0.45;
-      node [shape=box style="rounded,filled" fontname="Helvetica" fontsize=11 color="#33358C" fillcolor="#EDEDF7" fontcolor="#1D2133" penwidth=1.2];
-      edge [color="#767C90" arrowsize=0.7];
+      node [shape=box style="rounded,filled" fontname="Helvetica" fontsize=11 color="#C9A45C" fillcolor="#1D2742" fontcolor="#E8EAF0" penwidth=1.2];
+      edge [color="#9BA3B8" arrowsize=0.7];
       user [label="1  User speaks or types\\nHindi, Marathi, Hinglish"];
       intake [label="2  Intake Agent\\nspeech to text, language,\\ntranslation to English"];
-      router [label="Router" shape=diamond fillcolor="#FFFFFF" color="#767C90"];
-      node [color="#1D2133" fillcolor="#FFFFFF"];
+      router [label="Router" shape=diamond fillcolor="#151D33" color="#9BA3B8" fontcolor="#E8EAF0"];
+      node [color="#33405F" fillcolor="#151D33" fontcolor="#E8EAF0"];
       rag [label="3  Retriever\\nIndian Acts, keyword\\nand meaning search"];
       women [label="4  Women at Workplace Agent\\nmaternity, POSH, equal pay"];
       contract [label="4  Contract and Rights Agent\\nwages, contracts, data, rent"];
       check [label="4  Document Check Agent\\nevery rule, clause by clause"];
-      node [color="#33358C" fillcolor="#EDEDF7"];
+      node [color="#C9A45C" fillcolor="#1D2742"];
       simp [label="5-6  Simplifier Agent\\nplain English, then\\ntranslation with glossary"];
       tts [label="7  Answer shown\\nand read aloud"];
-      doc [label="Document reader\\nPDF or photo to clauses" style="rounded,dashed" fillcolor="#FFFFFF" color="#767C90"];
-      user -> intake -> router; router -> rag [label=" law question" fontsize=9 fontcolor="#767C90"]; router -> check [label=" check all" fontsize=9 fontcolor="#767C90"];
+      doc [label="Document reader\\nPDF or photo to clauses" style="rounded,dashed" fillcolor="#151D33" color="#9BA3B8" fontcolor="#C4CAD8"];
+      user -> intake -> router; router -> rag [label=" law question" fontsize=9 fontcolor="#9BA3B8"]; router -> check [label=" check all" fontsize=9 fontcolor="#9BA3B8"];
       rag -> women; rag -> contract; women -> simp; contract -> simp; check -> simp; simp -> tts;
       doc -> women [style=dashed]; doc -> contract [style=dashed]; doc -> check [style=dashed];
     }""", width="stretch")
